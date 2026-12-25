@@ -1,0 +1,18 @@
+@font-face{font-family:Archivo;src:url(skrift/archivo-normal.woff2);font-weight:400 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:Archivo;src:url(skrift/archivo-italic.woff2);font-weight:400 900;font-stretch:62% 125%;font-style:italic}
+:root{--roed:#f0473c;--gul:#f9a51a;--groen:#00877a;--dyb:#04302c;--kant:clamp(18px,5vw,88px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{line-height:.95;text-wrap:balance}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section{scroll-margin-top:80px}
+.top{display:flex;align-items:center;gap:32px;padding:16px var(--kant)}
+.top .logo img{width:clamp(150px,15vw,220px);height:auto}.top nav{margin-left:auto;display:flex;gap:28px}.top nav a{text-decoration:none;font-weight:600}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.knap{display:inline-block;text-decoration:none;font-weight:800;white-space:nowrap;padding:15px 26px;transition:transform .25s,filter .25s}.knap:hover{transform:translateY(-2px);filter:brightness(1.08)}.lille{padding:11px 18px;font-size:16px}
+.info dl{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}.info dt{font-weight:800;font-size:20px;margin-bottom:8px}.info dd{margin:0;max-width:34ch}
+footer{padding:48px var(--kant) 110px;background:#021b19;color:#d8e6e3;font-size:15px}.spons{width:min(1100px,100%);margin:0 auto 32px}footer p{text-align:center}
+.skift{position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);display:flex;background:#111;color:#fff;border-radius:99px;padding:5px;box-shadow:0 6px 24px #0006;font-size:14px;white-space:nowrap}.skift a{text-decoration:none;padding:9px 15px;border-radius:99px;font-weight:600}.skift a[aria-current]{background:#fff;color:#111}
+@media(max-width:900px){.top nav{display:none}.top .knap{margin-left:auto}.info dl{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.info dl{grid-template-columns:1fr;gap:22px}.skift span{display:none}.skift a{padding:9px 20px}footer p{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

@@ -1,0 +1,42 @@
+{
+ "_om": "Alt indhold ét sted (partnerne står i partnere.json). Kilde: hederytmer.dk, læst 20. dec 2026. Kør python3 byg.py efter en ændring. Beskeder, aflysninger og udsolgt ændres på beskedsiden (besked/), ikke her.",
+ "aar": "2027", "datoer": "27.–29. maj 2027",
+ "billetlink": "https://www.billetsalg.dk/Ticket/Hede%20Rytmer%202027/11019",
+ "nyhedsbrev": "https://app.heyloyalty.com/subscribe/30302/8596",
+ "film": "",
+ "store": ["Christopher", "Annika", "Hugorm", "Jonah Blacksmith", "Burhan G", "Andreas Odbjerg"],
+ "udsnit": {"christopher": "60% 0%", "annika": "43% 15%", "hugorm": "41% 15%", "jonah_blacksmith": "42% 20%", "burhan_g": "39% 8%", "andreas_odbjerg": "48% 30%", "zar_paulo": "52% 40%", "karoline_mousing": "50% 10%", "madsen_v2": "48% 15%", "queen_machine": "43% 60%", "rasmus_bjerg": "52% 20%", "f_purple_parade": "50% 60%", "f_george_michael": "60% 25%", "f_helmig_jam": "50% 35%", "f_vilde_kaniner": "40% 30%", "f_almost_acdc": "45% 30%"},
+ "_lyt": "Kunstnernes egne sider, tjekket 20. dec 2026. Torsdagens navne har ingen endnu.",
+ "lyt": {"Christopher": "https://open.spotify.com/artist/3zDRCqOhJXJfS2YWOEwGMC", "Annika": "https://open.spotify.com/artist/1GKN1Js8fa19K23eIhOMhg", "Hugorm": "https://open.spotify.com/artist/2MaqdTB8EUuYLUPDJipWG2", "Jonah Blacksmith": "https://open.spotify.com/artist/3oM2douHxNqMYMbRNkT1tr", "Burhan G": "https://open.spotify.com/artist/14nVYgOiwVBJIEATXIDYC8", "Andreas Odbjerg": "https://open.spotify.com/artist/6aHaYKL09sA8L260zXNlVR", "Karoline Mousing": "https://open.spotify.com/artist/0BqpiQJEK4jycSLmjLN6z0", "Zar Paulo": "https://open.spotify.com/artist/5Org3M2mFFEFd8A57h9Yv2", "Queen Machine": "https://open.spotify.com/artist/4SK9OzAA0K00NVsXAApeUJ", "Rasmus Bjerg": "https://www.youtube.com/watch?v=yKsdgRBaRQs"},
+ "ugerOpTilDage": 14, "dagenEfterDage": 21,
+ "gebyr": "50",
+ "partout": {"id": "partout", "navn": "Partout", "pris": "1.795", "ung": "795", "spar": "600", "hos": "Partoutbillet"},
+ "dage": [
+  {"id": "tor", "foerst": "", "navn": "Torsdag", "iso": "2027-05-27", "dato": "27. maj", "under": "Tribute Night", "aabner": "15", "pris": "295", "ung": "95", "spar": "300", "hos": "Torsdags billet", "bus": false,
+   "program": [["15.30", "Purple Parade", "f_purple_parade"], ["17.30", "George Michael Xperience", "f_george_michael"], ["19.30", "Thomas Helmig Jam", "f_helmig_jam"], ["21.30", "De Vilde Kaniner", "f_vilde_kaniner"], ["23.30", "Almost AC/DC", "f_almost_acdc"]]},
+  {"id": "fre", "foerst": "jonah_blacksmith", "navn": "Fredag", "iso": "2027-05-28", "dato": "28. maj", "under": "", "aabner": "15", "pris": "845", "ung": "595", "spar": "250", "hos": "Fredags billet", "bus": true,
+   "program": [["15.30", "Madsen", "madsen_v2"], ["17.30", "Jonah Blacksmith", "jonah_blacksmith"], ["19.30", "Annika", "annika"], ["21.30", "Andreas Odbjerg", "andreas_odbjerg"], ["23.30", "Hugorm", "hugorm"]]},
+  {"id": "loer", "foerst": "burhan_g", "navn": "Lørdag", "iso": "2027-05-29", "dato": "29. maj", "under": "", "aabner": "13", "pris": "945", "ung": "695", "spar": "350", "hos": "Lørdags billet", "bus": true,
+   "program": [["13.30", "Rasmus Bjerg", "rasmus_bjerg"], ["15.30", "Karoline Mousing", "karoline_mousing"], ["17.15", "Zar Paulo", "zar_paulo"], ["19.15", "Burhan G", "burhan_g"], ["21.15", "Queen Machine", "queen_machine"], ["23.15", "Christopher", "christopher"]]}
+ ],
+ "kort": [
+  ["Find vej", "Der er kun indgang via Gudenåvej gennem skoven i Indelukket. Lad bilen blive hjemme.", "find-vej"],
+  ["Ved indgangen", "Hav billet og billed-ID klar. Scanningen lukker kl. 21.30, men med armbånd kan du gå ind og ud.", "indgangen"],
+  ["Betaling", "Pladsen er kontantfri. Betal med kort eller Apple Pay. MobilePay virker ikke i barerne.", "betaling"],
+  ["Hjem igen", "Gratis shuttlebus natten efter fredag og lørdag kl. 00.45–01.45 fra Sanatorievej til banegården.", "hjem"]
+ ],
+ "praktisk": [
+  ["find-vej", "Find vej", ["Du kommer kun ind via Gudenåvej og gennem skoven i Indelukket. Stierne ved Indelukkets spisested, Vejlsøvej og kolonihaverne er spærret.", "Der er meget få parkeringspladser, så lad bilen blive hjemme. Det er forbudt at parkere på Sanatorievej, Gudenåvej og Marienlundvej, og ulovligt parkerede biler kan blive fjernet.", "KORT"]],
+  ["indgangen", "Ved indgangen", ["Vi begynder at scanne billetter i køen ca. 15 minutter, før pladsen åbner. Scanningen lukker kl. 21.30. Med armbånd kan du gå ind og ud.", "Print helst billetten, eller tag et skærmbillede med tydelig QR-kode på lys baggrund.", "Husk billed-ID: pas, kørekort eller en kopi af passet sammen med sundhedskortet.", "Er du under 18, skal du have en ungbillet. Er du under 16, skal du følges med en forælder eller en anden voksen.", "Der er ingen garderobe."]],
+  ["betaling", "Betaling", ["Alle barer og madboder er kontantfri. Du kan betale med danske betalingskort, Visa, Mastercard, kontaktløst og Apple Pay. Barerne og Informationen tager ikke MobilePay.", "Vil du bruge kontanter i barerne, kan du købe et kontantkort i Informationen. Kontantkort og barkort gælder ikke i madboderne.", "Tag gerne lidt kontanter med, hvis kortbetalingen skulle gå ned."]],
+  ["mad", "Mad og drikke", ["Spiselauget har burgere, flæskesandwich, falafelwrap, fish n chips og fritter. Trosborg Pølsevogne har hotdogs og frankfurtere. Café Picasso laver kaffe.", "Der er glutenfri og kødfri retter. Er du meget allergisk, kan boderne ikke garantere, at maden er helt fri for spor."]],
+  ["kopper", "Krus og kander", ["Du betaler op til 5 kr. for et krus og 25 kr. for en kande. Aflever det tomme krus i baren, når du køber nyt, så betaler du kun for indholdet.", "I Returboden får du 1 kr. for et krus og 5 kr. for en kande."]],
+  ["toiletter", "Toiletter", ["Der er 60 toiletter og to store pissoirer, fordelt på den øvre og den nedre del af pladsen. Der er døre på begge sider af vognene. Grønt lys betyder ledigt."]],
+  ["hjem", "Når du skal hjem", ["Gratis shuttlebusser kører i fast rutefart natten efter fredag og lørdag kl. 00.45–01.45 fra Sanatorievej ved Gudenåvej til banegården.", "Taxaerne holder på Gudenåvej over for Efterskolen. De kan ikke bestilles på telefon til området.", "MIDTTRAFIK"]],
+  ["handicap", "Kørestol og ledsager", ["Der er et podie med plads til ca. 6-8 kørestole og et handicaptoilet. Der kommer mange mennesker, og det kan være svært at køre på græsset.", "Køb en almindelig billet. Med ledsagerkort får du én hjælper gratis med ind. Har du partout, skal det være den samme hjælper alle dage."]],
+  ["glemte-sager", "Glemte sager", ["Mens pladsen er åben, skal du gå til Informationen. Søndag kl. 12–15 kan du spørge på festivalpladsen eller festivalkontoret.", "Det, vi finder under oprydningen, bliver afleveret på politistationen i Silkeborg tirsdagen efter."]],
+  ["kontantkort", "Penge tilbage fra kontantkort", ["Du kan få resten udbetalt i Informationen indtil midnat alle dage, uden gebyr.", "Bagefter koster det 25 kr. pr. kort, og der kan gå op til 20 dage. Skriv til kontakt@hederytmer.dk med Refusion i emnefeltet. Send dit navn, kortets nummer, dit registrerings- og kontonummer og et billede af kortet, hvor nummeret kan ses."]],
+  ["kontakt", "Kontakt", ["KONTAKT"]]
+ ],
+ "fliser": {"find-vej": ["signpost", "Kun indgang via Gudenåvej og skoven."], "indgangen": ["identification-card", "Hav billet og billed-ID klar."], "betaling": ["credit-card", "Kort og Apple Pay. Ikke MobilePay."], "mad": ["hamburger", "Burgere, wraps, hotdogs og kaffe."], "kopper": ["beer-stein", "Aflever det tomme, og spar pengene."], "toiletter": ["toilet", "60 toiletter. Grønt lys er ledigt."], "hjem": ["bus", "Gratis bus kl. 00.45–01.45."], "handicap": ["wheelchair", "Podie, toilet og gratis hjælper."], "glemte-sager": ["backpack", "Spørg i Informationen."], "kontantkort": ["coins", "Gratis indtil midnat."], "kontakt": ["phone", "Skriv eller ring til os."]}
+}

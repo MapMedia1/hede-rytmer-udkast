@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Hede Rytmer | Styring</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#04302c"><meta name="color-scheme" content="light">
+<link rel="manifest" href="app.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hede Rytmer"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="stylesheet" href="besked.css"></head><body>
+<header><img src="../img/logo-hvid.svg" alt="Hede Rytmer" width="438" height="75"><button type="button" id="ud" hidden>Log ud</button></header>
+<p id="net" role="status" hidden>Ingen forbindelse. Du ser det, der sidst blev hentet.</p>
+<main>
+<form id="ind" hidden>
+ <h1>Styr hjemmesiden</h1><p>Telefonen husker dig bagefter.</p>
+ <label>Dit navn<input id="navn" autocomplete="given-name" maxlength="40" required enterkeyhint="next"></label>
+ <label>Koden<input id="kode" type="password" autocomplete="current-password" autocapitalize="none" required enterkeyhint="go"></label>
+ <p class="fejl" role="alert"></p><button class="stor">Log ind</button>
+</form>
+<div id="alt" hidden>
+ <div class="fane" id="f-nu" role="tabpanel" aria-labelledby="t-nu">
+  <aside id="hent-app" hidden><div><h3>Læg appen på hjemmeskærmen</h3><p id="hent-ord"></p></div><div class="to"><button type="button" class="svag" id="hent-ja" hidden>Læg den på</button><button type="button" class="svag" id="hent-nej">Skjul</button></div></aside>
+  <section aria-labelledby="h-besked"><h2 id="h-besked">Besked</h2><div id="besked-nu"></div></section>
+  <section aria-labelledby="h-idag" id="idag" hidden><h2 id="h-idag">I dag</h2><ul id="idag-navne"></ul></section>
+  <section aria-labelledby="h-bil"><h2 id="h-bil">Billetter</h2><ul id="billetter"></ul></section>
+  <section aria-labelledby="h-log"><h2 id="h-log">Senest ændret</h2><ul id="log"></ul></section>
+ </div>
+ <div class="fane" id="f-program" role="tabpanel" aria-labelledby="t-program" hidden>
+  <section aria-labelledby="h-prog"><h2 id="h-prog">Programmet</h2><p class="hjaelp ind">Tryk på et navn for at give det en ny tid eller aflyse det. Tryk på billedet for at skifte det.</p><div id="dage" role="group" aria-label="Vælg dag"></div><ul id="navne"></ul></section>
+ </div>
+ <div class="fane" id="f-tekster" role="tabpanel" aria-labelledby="t-tekster" hidden>
+  <section aria-labelledby="h-tekst"><h2 id="h-tekst">Praktisk info</h2><p class="hjaelp ind">Ret teksten i et emne. Gæsterne ser det inden for et minut.</p><ul id="tekster"></ul></section>
+ </div>
+</div></main>
+<nav id="faner" role="tablist" aria-label="Faner" hidden>
+ <button type="button" role="tab" id="t-nu" data-fane="nu" aria-controls="f-nu"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"/></svg>Nu</button>
+ <button type="button" role="tab" id="t-program" data-fane="program" aria-controls="f-program"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"/></svg>Program</button>
+ <button type="button" role="tab" id="t-tekster" data-fane="tekster" aria-controls="f-tekster"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M220.8,169.6A8,8,0,0,0,216,168h-8V64a32,32,0,0,0-32-32H40A32,32,0,0,0,8,64C8,77.61,18.05,85.54,19.2,86.4h0A7.89,7.89,0,0,0,24,88a8,8,0,0,0,4.87-14.33h0C28.83,73.62,24,69.74,24,64a16,16,0,0,1,32,0V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32C232,178.39,222,170.46,220.8,169.6ZM104,96h64a8,8,0,0,1,0,16H104a8,8,0,0,1,0-16Zm-8,40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H104A8,8,0,0,1,96,136Zm104,72H107.71A31.82,31.82,0,0,0,112,192a26.92,26.92,0,0,0-1.21-8h102a12.58,12.58,0,0,1,3.23,8A16,16,0,0,1,200,208Z"/></svg>Tekster</button>
+</nav>
+<dialog id="ark" aria-labelledby="ark-h"><form method="dialog">
+ <div class="ark-top"><h2 id="ark-h"></h2><button type="button" id="luk">Luk</button></div>
+ <div class="ark-krop"><div id="felter"></div><div id="proeve"><h3>Sådan ser gæsterne det</h3><iframe id="ramme" title="Sådan ser gæsterne det" tabindex="-1"></iframe></div></div>
+ <div class="ark-bund"><p class="fejl" role="alert"></p><button class="stor" id="gem">Læg på siden</button></div>
+</form></dialog>
+<div id="kvit" role="status"></div>
+<script src="../tid.js"></script><script src="besked.js"></script></body></html>

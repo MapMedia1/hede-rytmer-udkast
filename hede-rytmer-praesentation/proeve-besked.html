@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><base href="../hede-rytmer-side/besked/">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Beskeder | Hede Rytmer</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="besked.css"></head><body>
+<!-- Appen i præsentationen, når den vises uden demo-serveren (fx på det skjulte link). Det er den rigtige besked.js og besked.css, men serverdelen (api.php) er skiftet ud med koden herunder, så den virker uden PHP og ikke gemmer noget. -->
+<script>
+(()=>{const ud=document.createElement('div');document.currentScript.after(ud);window.SIDEN=ud})();
+</script>
+<script>
+(()=>{
+const rigtig=window.fetch.bind(window),svar=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json'}});
+const TOM=()=>({besked:'',vigtig:false,til:0,udsolgt:[],aflyst:[],nyTid:{},tekst:{},billede:{},nr:0}),FASTE=['KORT','MIDTTRAFIK','KONTAKT'];let I,log=[],d=TOM();
+const tekster=()=>I.praktisk.map(([id,navn,afs])=>({id,navn,felter:[{k:'kort',navn:'Den korte tekst',tekst:I.fliser[id][1],max:60},...afs.map((a,n)=>({k:String(n),navn:'Afsnit',tekst:a,max:900})).filter(f=>!FASTE.includes(f.tekst))]}));
+const kopi=x=>JSON.parse(JSON.stringify(x)),alt=()=>svar({navn:'Luca',drift:d,tekster:tekster(),partout:I.partout,dage:I.dage,ugerOpTilDage:I.ugerOpTilDage,dagenEfterDage:I.dagenEfterDage,log:[...log].reverse().map(({foer,...l})=>({...l,kan:!!foer}))});
+const laeg=b=>{d.besked=(b.besked||'').trim().slice(0,300);d.vigtig=!!d.besked&&!!b.vigtig;d.til=d.besked?b.til||0:0};
+window.fetch=async(url,o)=>{url=String(url);
+ if(url.startsWith('../drift.json'))return svar(d);
+ if(url!=='api.php')return rigtig(url,o);
+ I??=await(await rigtig('../indhold.json')).json();
+ if(o?.method!=='POST')return alt();
+ const k=JSON.parse(o.body),foer=kopi(d);let hvad;
+ if(k.log_ud){log=[];d=TOM()}
+ else if(k.fortryd){const l=log.find(l=>l.nr===k.fortryd);if(!l?.foer||l!==log.findLast(x=>x.foer&&!x.fortrudt))return svar({fejl:'Det er ændret igen siden. Ret det i stedet direkte.'},409);d={...l.foer,nr:d.nr};l.fortrudt=true;hvad='Fortrød: '+l.hvad}
+ else{const r=k.ret;
+  if(r.type==='besked'){laeg(r);hvad=d.besked?'Besked: '+d.besked:'Beskeden fjernet'}
+  if(r.type==='billet'){d.udsolgt=d.udsolgt.filter(x=>x!==r.id);if(r.udsolgt)d.udsolgt.push(r.id);hvad=[I.partout,...I.dage].find(x=>x.id===r.id).navn+(r.udsolgt?' udsolgt':' til salg igen')}
+  if(r.type==='tekst'){const x=tekster().find(x=>x.id===r.id);for(const [k,v] of Object.entries(r.felter)){const f=x.felter.find(f=>f.k===k);if(v===f.tekst)delete d.tekst[r.id+':'+k];else d.tekst[r.id+':'+k]=v}hvad='Teksten i '+x.navn+' rettet'}
+  if(r.type==='billede'){if(r.nulstil){delete d.billede[r.navn];hvad=r.navn+' har det oprindelige billede igen'}else{d.billede[r.navn]={src:r.data?'data:image/jpeg;base64,'+r.data:d.billede[r.navn].src,pos:r.pos||'50% 30%'};hvad=r.data?'Nyt billede til '+r.navn:'Udsnittet på billedet af '+r.navn+' flyttet'}}
+  if(r.type==='navn'){const plan=I.dage.flatMap(x=>x.program).find(p=>p[1]===r.navn)[0],tid=r.aflyst||r.tid===plan?null:r.tid;d.aflyst=d.aflyst.filter(x=>x!==r.navn);delete d.nyTid[r.navn];if(r.aflyst)d.aflyst.push(r.navn);if(tid)d.nyTid[r.navn]=tid;
+   hvad=r.aflyst?r.navn+' aflyst':tid?`${r.navn} flyttet til kl. ${tid}`:`${r.navn} spiller kl. ${plan} som planlagt`;if(r.besked){laeg(r.besked);hvad+=', med besked'}}}
+ if(hvad){d.nr++;log.push({nr:d.nr,t:Math.floor(Date.now()/1000),hvem:'Luca',hvad,...(k.fortryd?{}:{foer})})}
+ parent.postMessage({hrDrift:kopi(d)},location.origin);return alt()};
+})();
+</script>
+<script>
+// Selve siden hentes fra den rigtige beskedside, så den altid er ens med udkastet.
+(async()=>{const t=await(await fetch('index.html')).text(),x=new DOMParser().parseFromString(t,'text/html');x.querySelectorAll('script').forEach(s=>s.remove());SIDEN.replaceWith(...x.body.childNodes);
+for(const f of ['../tid.js','besked.js'])await new Promise(r=>{const s=document.createElement('script');s.src=f;s.onload=r;document.body.append(s)})})();
+</script></body></html>

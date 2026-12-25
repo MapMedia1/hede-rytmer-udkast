@@ -1,0 +1,25 @@
+{
+ "name": "Hede Rytmer",
+ "short_name": "Hede Rytmer",
+ "description": "Program, kort og praktisk info til Hede Rytmer i Silkeborg 27.–29. maj 2027.",
+ "lang": "da",
+ "start_url": "./",
+ "scope": "./",
+ "display": "minimal-ui",
+ "background_color": "#021b19",
+ "theme_color": "#04302c",
+ "icons": [
+  {
+   "src": "img/app-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "img/app-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
