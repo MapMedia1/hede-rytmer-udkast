@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><base href="../hede-rytmer-side/besked/">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Beskeder | Hede Rytmer</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="besked.css"></head><body>
+<!-- Appen i præsentationen, når den vises uden demo-serveren (fx på det skjulte link). Det er den rigtige besked.js og besked.css, men serverdelen (api.php) er skiftet ud med koden herunder, så den virker uden PHP og ikke gemmer noget. -->
+<script>
+(()=>{const ud=document.createElement('div');document.currentScript.after(ud);window.SIDEN=ud})();
+</script>
+<script>
+(()=>{
+const rigtig=window.fetch.bind(window),svar=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json'}});
+const TOMT=['',false,0,'','',0],TOM=()=>({besked:'',vigtig:false,til:0,slags:'',om:'',lagt:0,udsolgt:[],faa:[],fra:[],aflyst:[],nyTid:{},grund:{},tekst:{},nr:0}),FASTE=['KORT','MIDTTRAFIK','KONTAKT'];let I,log=[],d=TOM();
+const tekster=()=>I.praktisk.map(([id,navn,afs])=>({id,navn,ikon:I.fliser[id][0],felter:[{k:'kort',navn:'Den korte tekst',tekst:I.fliser[id][1],max:60},...afs.map((a,n)=>({k:String(n),navn:'Afsnit',tekst:a,max:900})).filter(f=>!FASTE.includes(f.tekst))]}));
+const kopi=x=>JSON.parse(JSON.stringify(x)),alt=()=>svar({navn:'Luca',drift:d,tekster:tekster(),beskeder:I.beskeder,skift:I.skift,partout:I.partout,dage:I.dage,ugerOpTilDage:I.ugerOpTilDage,dagenEfterDage:I.dagenEfterDage,log:[...log].reverse().map(({foer,...l})=>({...l,kan:!!foer}))});
+const laeg=v=>[d.besked,d.vigtig,d.til,d.slags,d.om,d.lagt]=v,uden=(l,x,med)=>[...l.filter(y=>y!==x),...(med?[x]:[])],ms=(iso,t)=>Date.parse(`${iso}T${t.replace('.',':')}:00+02:00`)+(parseInt(t)<6?864e5:0);
+// samme sætninger som i demo_server.py og api.php
+const omNavn=(n,dag,tid,aflyst,grund)=>{const nu=Date.now(),dn=dag.navn.toLowerCase(),slut=ms(dag.iso,aflyst?'01.00':tid);return[aflyst?`${n} er desværre aflyst ${dn}.${grund?' '+grund:''}`:`${n} går på kl. ${tid} ${parseInt(tid)<6?'natten efter ':''}${dn}.`,false,slut>nu?Math.min(slut,nu+7*864e5):nu+36e5,aflyst?'aflyst':'tid',n,nu]};
+window.fetch=async(url,o)=>{url=String(url);
+ if(url.startsWith('../drift.json'))return svar(d);
+ if(url!=='api.php')return rigtig(url,o);
+ I??=await(await rigtig('../indhold.json')).json();
+ if(o?.method!=='POST')return alt();
+ const k=JSON.parse(o.body),foer=kopi(d);let hvad;
+ if(k.log_ud){log=[];d=TOM()}
+ else if(k.fortryd){const l=log.find(l=>l.nr===k.fortryd);if(!l?.foer||l!==log.findLast(x=>x.foer&&!x.fortrudt))return svar({fejl:'Det er ændret igen siden. Ret det i stedet direkte.'},409);d={...l.foer,nr:d.nr};l.fortrudt=true;hvad='Fortrød: '+l.hvad}
+ else{const r=k.ret;
+  if(r.type==='besked'){if(r.fjern){laeg(TOMT);hvad='Beskeden er fjernet'}else{const g=I.beskeder.find(g=>g.liste.some(x=>x[0]===r.id)),x=g.liste.find(x=>x[0]===r.id);laeg([x[3],!!g.vigtig,r.til||0,x[0],'',Date.now()]);hvad='Besked: '+x[1]}}
+  if(r.type==='billet'){d.udsolgt=uden(d.udsolgt,r.id,r.stand==='ud');d.faa=uden(d.faa,r.id,r.stand==='faa');hvad=[I.partout,...I.dage].find(x=>x.id===r.id).navn+{'':' er til salg',faa:' er næsten udsolgt',ud:' er udsolgt'}[r.stand]}
+  if(r.type==='skift'){d.fra=uden(d.fra,r.id,!r.til);hvad=`Slået ${r.til?'til':'fra'}: ${I.skift.find(x=>x.id===r.id).navn}`}
+  if(r.type==='tekst'){const x=tekster().find(x=>x.id===r.id);for(const [k,v] of Object.entries(r.felter)){const f=x.felter.find(f=>f.k===k);if(v===f.tekst)delete d.tekst[r.id+':'+k];else d.tekst[r.id+':'+k]=v}hvad='Teksten i '+x.navn+(Object.keys(d.tekst).some(k=>k.startsWith(r.id+':'))?' rettet':' er som før')}
+  if(r.type==='navn'){const n=r.navn,dag=I.dage.find(x=>x.program.some(p=>p[1]===n)),plan=dag.program.find(p=>p[1]===n)[0],tid=r.aflyst||r.tid===plan?null:r.tid,grund=r.aflyst?(r.grund||'').trim():'';d.aflyst=uden(d.aflyst,n,r.aflyst);delete d.nyTid[n];delete d.grund[n];if(tid)d.nyTid[n]=tid;if(grund)d.grund[n]=grund;
+   if(r.skriv)laeg(omNavn(n,dag,tid||plan,r.aflyst,grund));else if(d.om===n)laeg(TOMT);hvad=r.aflyst?n+' er aflyst':tid?`${n} flyttet til kl. ${tid}`:`${n} spiller kl. ${plan} som planlagt`}}
+ if(hvad){d.nr++;log.push({nr:d.nr,t:Math.floor(Date.now()/1000),hvem:'Luca',hvad,...(k.fortryd?{}:{foer})})}
+ parent.postMessage({hrDrift:kopi(d)},location.origin);return alt()};
+})();
+</script>
+<script>
+// Selve siden hentes fra den rigtige beskedside, så den altid er ens med udkastet.
+(async()=>{const t=await(await fetch('index.html')).text(),x=new DOMParser().parseFromString(t,'text/html');x.querySelectorAll('script').forEach(s=>s.remove());SIDEN.replaceWith(...x.body.childNodes);
+for(const f of ['../tid.js','besked.js'])await new Promise(r=>{const s=document.createElement('script');s.src=f;s.onload=r;document.body.append(s)})})();
+</script></body></html>

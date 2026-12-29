@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prøv appen | Hede Rytmer</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#021b19"><link rel="icon" href="../hede-rytmer-side/img/ikon.png">
+<!-- Den, QR-koden på siden om appen åbner. Appen og gæstens side ligger på den samme telefon, og det, man retter i appen, kommer frem på gæstens side. Intet bliver gemt. -->
+<style>
+@font-face{font-family:Archivo;src:url(../hede-rytmer-side/skrift/archivo-italic.woff2);font-weight:400 900;font-stretch:62% 125%;font-style:italic}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#021b19;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;font:italic 900 1.0625rem/1 Archivo,Arial,sans-serif;font-stretch:112%;letter-spacing:-.02em;color:#fff}
+nav{display:flex;gap:4px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;flex:none}
+button{position:relative;isolation:isolate;flex:1;min-height:48px;padding:0 10px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;font-stretch:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button::before{content:"";position:absolute;z-index:-1;inset:0;background:#0b5a51;transform:skewX(-9deg)}button[aria-selected=true]::before{background:#f0473c}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button i{display:inline-block;width:12px;height:12px;margin-left:8px;border-radius:50%;background:#f9a51a;vertical-align:.02em}button i[hidden]{display:none}
+main{position:relative;flex:1;min-height:0}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#021b19}iframe[aria-hidden=true]{visibility:hidden}
+</style></head><body>
+<nav role="tablist" aria-label="Skift mellem appen og siden"><button type="button" role="tab" id="t-app" aria-selected="true" aria-controls="app">Jeres app</button><button type="button" role="tab" id="t-gaest" aria-selected="false" aria-controls="gaest">Gæstens side<i hidden></i></button></nav>
+<main><iframe id="app" title="Appen, som holdet bruger" src="proeve-besked.html?tid=2027-05-28T18:40"></iframe><iframe id="gaest" title="Siden, som gæsterne ser den" aria-hidden="true" tabindex="-1" src="../hede-rytmer-side/index.html?ren&tid=2027-05-28T18:40"></iframe></main>
+<script>
+(()=>{const $=s=>document.querySelector(s),app=$('#app'),gaest=$('#gaest'),nyt=$('#t-gaest i');let drift=null;
+const send=()=>{if(drift)gaest.contentWindow.postMessage({hrProeve:drift},location.origin)};
+const vis=g=>{[[app,$('#t-app'),!g],[gaest,$('#t-gaest'),g]].forEach(([f,k,paa])=>{k.setAttribute('aria-selected',paa);if(paa){f.removeAttribute('aria-hidden');f.removeAttribute('tabindex')}else{f.setAttribute('aria-hidden','true');f.tabIndex=-1}});if(g)nyt.hidden=true};
+$('#t-app').onclick=()=>vis(false);$('#t-gaest').onclick=()=>vis(true);
+addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.source===app.contentWindow&&e.data?.hrDrift){drift=e.data.hrDrift;send();nyt.hidden=$('#t-gaest').getAttribute('aria-selected')==='true'}if(e.source===gaest.contentWindow&&e.data?.hrKlar)send()})})();
+</script></body></html>

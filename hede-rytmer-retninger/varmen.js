@@ -1,0 +1,40 @@
+// Varmekameraet. Billederne er gråtoner (sort = koldt, hvid = varmt), og farverne sættes på her i ét lille program på grafikkortet, så kornet er skarpt på alle skærme og intet vejer.
+(()=>{const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches,DPR=Math.min(devicePixelRatio||1,2);
+const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}';
+const FS=`precision highp float;varying vec2 v;uniform sampler2D b,s;uniform vec4 u;uniform vec2 maal;uniform float tid,op,dis,spor,frisk,korn;uniform vec3 f0,f1,f2,f3,f4;uniform vec4 trin;
+float ha(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ha(i),ha(i+vec2(1,0)),f.x),mix(ha(i+vec2(0,1)),ha(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 q=vec2(v.x,1.-v.y);
+ float t0=tid*.55;vec2 d=vec2(no(vec2(q.x*7.,q.y*9.+t0*3.))-.5,no(vec2(q.x*9.+7.,q.y*7.+t0*2.6))-.5);
+ vec2 uv=u.xy+q*u.zw+d*dis*u.zw;float h=texture2D(b,clamp(uv,.001,.999)).r;
+ if(spor>.5)h+=texture2D(s,q+d*.02).r*.62*(1.-h*.55);
+ h=h*frisk*op;
+ float g=ha(gl_FragCoord.xy/korn-mod(gl_FragCoord.xy/korn,1.)+floor(tid*14.)*17.)-.5,g2=ha(floor(gl_FragCoord.xy/(korn*2.))+3.+floor(tid*14.)*5.)-.5;
+ h=clamp(h+g*.15+g2*.07,0.,1.);
+ vec3 c=mix(f0,f1,smoothstep(0.,trin.x,h));c=mix(c,f2,smoothstep(trin.x,trin.y,h));c=mix(c,f3,smoothstep(trin.y,trin.z,h));c=mix(c,f4,smoothstep(trin.z,trin.w,h));
+ gl_FragColor=vec4(c+g*.05,1);}`;
+const R={nat:[2,27,25],dyb:[4,48,44],groen:[0,135,122],gul:[249,165,26],roed:[240,71,60],hvid:[255,240,214],gm:[96,52,10],rm:[92,20,22]};const n=k=>R[k].map(x=>x/255);
+const PAL={alt:[['nat','dyb','groen','gul','roed'],[.14,.36,.56,.80],1.0],helt:[['nat','dyb','groen','gul','roed'],[.10,.34,.60,.86],1],groen:[['nat','dyb','groen','groen','gul'],[.10,.34,.62,.98],1],gul:[['nat','gm','gul','gul','roed'],[.08,.30,.58,.92],1],roed:[['nat','rm','roed','roed','gul'],[.08,.30,.56,.86],1]};
+function maskine(c){const gl=c.getContext('webgl',{preserveDrawingBuffer:true,antialias:false,alpha:false});if(!gl)return null;const sh=(t,x)=>{const s=gl.createShader(t);gl.shaderSource(s,x);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s},P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);const U={},L=k=>U[k]??=gl.getUniformLocation(P,k);
+ const tex=i=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);if(i)gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,i);return t};
+ return{gl,tex,tegn(t,o){const{pal='alt',u=[0,0,1,1],tid=0,op=1,dis=0,spor=null,frisk=1}=o,[f,tr]=PAL[pal];gl.viewport(0,0,c.width,c.height);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(L('b'),0);if(spor){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,spor.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,spor.c)}gl.uniform1i(L('s'),1);gl.uniform1f(L('spor'),spor?1:0);f.forEach((k,i)=>gl.uniform3fv(L('f'+i),n(k)));gl.uniform4fv(L('trin'),tr);gl.uniform4fv(L('u'),u);gl.uniform2f(L('maal'),c.width,c.height);gl.uniform1f(L('tid'),tid);gl.uniform1f(L('op'),op);gl.uniform1f(L('dis'),dis);gl.uniform1f(L('frisk'),frisk);gl.uniform1f(L('korn'),Math.max(1,DPR*.9));gl.drawArrays(gl.TRIANGLES,0,3)}}}
+const hent=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
+// udsnittet, der fylder feltet uden at strække billedet
+const cover=(W,H,iw,ih,[x,y,b])=>{let w=b,h=b*iw/ih*H/W;if(h>1){w/=h;h=1}return[Math.max(0,Math.min(1-w,x-w/2)),Math.max(0,Math.min(1-h,y-h/2)),w,h]};
+// toppen: musen og fingeren efterlader varme, som køler af igen
+(async()=>{const S=document.querySelector('.helt'),c=S.querySelector('canvas'),m=maskine(c);if(!m)return;const i=await hent('varme/bg_3.webp'),t=m.tex(i),sc=document.createElement('canvas');sc.width=160;sc.height=100;const g=sc.getContext('2d',{willReadFrequently:true});g.fillStyle='#000';g.fillRect(0,0,160,100);const st={t:m.tex(),c:sc};let u,ses=true,p=null,foer=0,varm=0;
+ const maal=()=>{const r=S.getBoundingClientRect();c.width=r.width*DPR;c.height=r.height*DPR;const hoej=r.height>r.width;u=cover(r.width,r.height,i.width,i.height,hoej?[.53,.45,.62]:[.45,.42,.9])};maal();new ResizeObserver(()=>{maal();if(rolig)m.tegn(t,{pal:'helt',u})}).observe(S);
+ new IntersectionObserver(e=>{ses=e[0].isIntersecting;if(ses&&!rolig)requestAnimationFrame(ram)}).observe(S);
+ const spor=e=>{const r=S.getBoundingClientRect(),x=(e.clientX-r.x)/r.width*160,y=(e.clientY-r.y)/r.height*100,a=p||[x,y],l=Math.hypot(x-a[0],y-a[1]),k=Math.max(1,Math.ceil(l/3));for(let j=1;j<=k;j++){const X=a[0]+(x-a[0])*j/k,Y=a[1]+(y-a[1])*j/k,R=160*Math.max(34,Math.min(80,r.width*.05))/r.width*1.5,q=g.createRadialGradient(X,Y,0,X,Y,R);q.addColorStop(0,'rgba(255,255,255,.34)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.save();g.translate(X,Y);g.scale(1,160/100*r.height/r.width*(100/160)*(160/100));g.translate(-X,-Y);g.beginPath();g.arc(X,Y,R,0,7);g.fill();g.restore()}p=[x,y]};
+ S.addEventListener('pointermove',spor);S.addEventListener('pointerdown',e=>{p=null;for(let j=0;j<4;j++)spor(e)});S.addEventListener('pointerleave',()=>p=null);
+ const T0=performance.now();function ram(n){if(!ses)return;requestAnimationFrame(ram);const dt=Math.min(60,n-foer);if(dt<15)return;foer=n;varm=Math.min(1,(n-T0)/2200);g.fillStyle=`rgba(0,0,0,${(dt/16*.014).toFixed(3)})`;g.fillRect(0,0,160,100);const s=(n-T0)/1000,slag=Math.exp(-((s*1.9)%1)*5);m.tegn(t,{pal:'helt',u,tid:s,dis:.012,spor:st,op:(1-Math.pow(1-varm,3)),frisk:1+slag*.05})}
+ if(rolig)m.tegn(t,{pal:'helt',u});else requestAnimationFrame(ram)})();
+// programmet: stregerne varmer op nedefra, som en lydmåler
+(async()=>{const o=document.createElement('canvas'),m=maskine(o);if(!m)return;const T={},alle=[...document.querySelectorAll('[data-varme],[data-ting]')].map((el,k)=>({el,k,c:el.dataset.ting?el:el.querySelector('canvas'),n:el.dataset.varme||'ting-'+el.dataset.ting,U:(el.dataset.u||'.5,.5,1').split(',').map(Number),f:el.dataset.f||'alt',v:0,maal:1,paa:0}));
+ const tegn=(x,tid)=>{const t=T[x.n];if(!t||!x.c.clientWidth)return;const W=Math.round(x.c.clientWidth*DPR),H=Math.round(x.c.clientHeight*DPR);if(x.c.width!==W||x.c.height!==H){x.c.width=W;x.c.height=H}o.width=W;o.height=H;let [a,b,w]=x.U;const u=cover(W,H,t.w,t.h,[a,b,w]);if(!x.el.dataset.ting){/* ansigtet skal stå til højre for navnet */u[0]=Math.max(-.6,a-u[2]*(x.el.parentNode.className?.62:.68));}
+  m.tegn(t.t,{pal:x.f,u,tid,op:x.v,dis:x.paa*.02,frisk:1+x.paa*.28});x.c.getContext('2d').drawImage(o,0,0)};
+ let koe=new Set(),gaar=0;const ram=n=>{for(const x of koe){x.v+=(x.maal-x.v)*.07;const m=x.hv?1:0;x.paa+=(m-x.paa)*.12;tegn(x,n/1000);if(Math.abs(x.maal-x.v)<.004&&Math.abs(m-x.paa)<.004&&!x.hv){x.v=x.maal;x.paa=m;koe.delete(x);tegn(x,1)}}gaar=koe.size?requestAnimationFrame(ram):0};const start=x=>{koe.add(x);if(!gaar)gaar=requestAnimationFrame(ram)};
+ const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;const x=alle.find(a=>a.el===e.target);io.unobserve(e.target);if(!T[x.n]){const i=await hent(`varme/${x.n}.webp`);T[x.n]={t:m.tex(i),w:i.width,h:i.height}}if(rolig){x.v=1;tegn(x,1);return}setTimeout(()=>start(x),(+x.el.dataset.k||0)*130)}),{rootMargin:'0px 0px -6% 0px'});alle.forEach(x=>{io.observe(x.el);const h=x.el;h.addEventListener('pointerenter',()=>{x.hv=1;if(!rolig)start(x)});h.addEventListener('pointerleave',()=>x.hv=0)});
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>alle.forEach(x=>x.v&&tegn(x,1)),120)})})();
+})();

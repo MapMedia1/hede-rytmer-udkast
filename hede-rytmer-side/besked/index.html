@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Hede Rytmer | Styring</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#021b19"><meta name="color-scheme" content="light">
+<link rel="manifest" href="app.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hede Rytmer"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="stylesheet" href="besked.css"></head><body>
+<header><img src="../img/logo-hvid.svg" alt="Hede Rytmer" width="438" height="75"><i aria-hidden="true"></i></header>
+<p id="net" role="status" hidden>Ingen forbindelse. Du ser det, der sidst blev hentet.</p>
+<main>
+<form id="ind" hidden>
+ <h1>Styr hjemmesiden</h1><p>Telefonen husker dig bagefter.</p>
+ <label>Dit navn<input id="navn" autocomplete="given-name" maxlength="40" required enterkeyhint="next"></label>
+ <label>Koden<input id="kode" type="password" autocomplete="current-password" autocapitalize="none" required enterkeyhint="go"></label>
+ <p class="fejl" role="alert"></p><button class="stor">Log ind</button>
+</form>
+<div id="alt" hidden>
+ <section class="fane" id="f-beskeder" role="tabpanel" aria-labelledby="t-beskeder">
+  <h1>Beskeder</h1><div id="nu"></div><div id="knapper"></div>
+  <h2>Det kommer af sig selv</h2><p class="hj">Det skal I ikke gøre noget ved. Tryk for at se det.</p><ul id="selv" class="liste"></ul>
+  <h2>Sidst rettet</h2><ul id="log"></ul>
+ </section>
+ <section class="fane" id="f-program" role="tabpanel" aria-labelledby="t-program" hidden>
+  <h1>Program</h1><p class="hj">Giv et navn en ny tid, eller aflys det.</p><div id="dage" role="group" aria-label="Vælg dag"></div><ul id="navne"></ul>
+ </section>
+ <section class="fane" id="f-billetter" role="tabpanel" aria-labelledby="t-billetter" hidden>
+  <h1>Billetter</h1><p class="hj">Husk også at rette det hos Billetsalg.dk. Her ændrer du kun jeres egen side.</p><ul id="billetter"></ul>
+  <p class="selv"><img src="../img/skov/i-m-clock.webp" alt="" width="128" height="128">Kl. 18 på selve dagen skifter knappen selv til “Køb ved indgangen”.</p>
+ </section>
+ <section class="fane" id="f-info" role="tabpanel" aria-labelledby="t-info" hidden>
+  <h1>Info</h1><h2>Slå til og fra</h2><ul id="skift" class="liste"></ul>
+  <h2>Teksterne på Praktisk info</h2><p class="hj">Tryk på et emne for at rette det, der står.</p><ul id="tekster" class="liste"></ul>
+  <aside id="hent-app" hidden><h2>Læg appen på hjemmeskærmen</h2><p id="hent-ord"></p><div class="to"><button type="button" class="svag" id="hent-ja" hidden>Læg den på</button><button type="button" class="svag" id="hent-nej">Skjul</button></div></aside>
+  <aside id="anton"><h2>Skal noget andet rettes?</h2><p>Priser, billeder, navne, partnere og nye sider klarer Anton.</p><a class="stor" href="sms:+4560571212">Skriv til Anton</a><a class="tlf" href="tel:+4560571212">60 57 12 12</a></aside>
+  <p id="hvem"><span></span><button type="button" id="ud">Log ud</button></p>
+ </section>
+</div></main>
+<nav id="faner" role="tablist" aria-label="Styringen" hidden>
+ <button type="button" role="tab" id="t-beskeder" data-fane="beskeder" aria-controls="f-beskeder"><i style="--m:url(../img/ikon/megafon-fill.svg)"></i>Beskeder</button>
+ <button type="button" role="tab" id="t-program" data-fane="program" aria-controls="f-program"><i style="--m:url(../img/ikon/noder-fill.svg)"></i>Program</button>
+ <button type="button" role="tab" id="t-billetter" data-fane="billetter" aria-controls="f-billetter"><i style="--m:url(../img/ikon/ticket-fill.svg)"></i>Billetter</button>
+ <button type="button" role="tab" id="t-info" data-fane="info" aria-controls="f-info"><i style="--m:url(../img/ikon/signpost-fill.svg)"></i>Info</button>
+</nav>
+<dialog id="ark" aria-labelledby="ark-h"><form method="dialog">
+ <div class="ark-top"><img alt="" id="ark-ik" width="128" height="128"><h2 id="ark-h" tabindex="-1"></h2><button type="button" id="luk">Luk</button></div>
+ <div class="ark-krop"><div id="felter"></div><div id="proeve"><h3>Sådan ser gæsterne det</h3><div><iframe id="ramme" title="Sådan ser gæsterne det" tabindex="-1"></iframe></div></div><div id="efter"></div></div>
+ <div class="ark-bund"><p class="fejl" role="alert"></p><button class="stor" id="gem"></button></div>
+</form></dialog>
+<div id="kvit" role="status"></div>
+<script src="../tid.js"></script><script src="besked.js"></script></body></html>
